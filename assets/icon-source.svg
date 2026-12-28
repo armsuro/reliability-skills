@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- A line that breaks in the middle, and a second path that carries it past the break. -->
+  <rect width="1024" height="1024" fill="#15202b"/>
+  <g fill="none" stroke-width="84" stroke-linecap="round">
+    <path d="M150 640H330M694 640H874" stroke="#ffffff"/>
+    <path d="M330 640C330 300 694 300 694 640" stroke="#6fcf97"/>
+  </g>
+  <circle cx="512" cy="640" r="50" fill="#ff8078"/>
+</svg>

@@ -22,14 +22,21 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# These tools have no plugin prefix, so "review" is installed as "reliability-review".
 # Only the folders and files that belong to this package are replaced or removed.
 for skill in "$root"/skills/*/; do
   name=$(basename "$skill")
-  target=$base/.agents/skills/$name
+  target=$base/.agents/skills/reliability-$name
   rm -rf "$target"
   if ! $uninstall; then
     mkdir -p "$base/.agents/skills"
     cp -R "$root/skills/$name" "$target"
+    find "$target" -name '*.md' | while IFS= read -r file; do
+      sed -e "s/^name: $name\$/name: reliability-$name/" \
+          -e 's/reliability:\([a-z]\)/reliability-\1/g' \
+          -e 's|\.\./review/|../reliability-review/|g' "$file" > "$file.tmp"
+      mv "$file.tmp" "$file"
+    done
     echo "installed $target"
   else
     echo "removed $target"

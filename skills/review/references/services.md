@@ -23,7 +23,7 @@ Rank by harm: money, orders, sign-in and stored data first, then whatever most s
 then the rest. Review up to 6 services closely in one run. List the others under "Not checked", with
 the command that would review them. Do not ask which ones to choose: choose, and say why in a line.
 
-With subagents, start one `reliability-reviewer` per service, up to 4 at a time. Give each one its
+With subagents, start one `reliability:reviewer` per service, up to 4 at a time. Give each one its
 part of the map. Without subagents, go through them one by one.
 
 ## 3. Walk each critical flow across services

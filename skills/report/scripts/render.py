@@ -14,7 +14,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-RULES = Path(__file__).resolve().parents[2] / "reliability-review" / "references" / "rules"
+SKILLS = Path(__file__).resolve().parents[2]
 SEVERITIES = ["critical", "high", "medium"]
 VERDICTS = {
     "ready": "Ready for production",
@@ -63,7 +63,8 @@ def validate(data):
 
 def rule_names():
     names = {}
-    for path in RULES.glob("*.md"):
+    # The review skill is called "review" in the plugin and "reliability-review" where it is installed alone.
+    for path in SKILLS.glob("*review/references/rules/*.md"):
         names.update(re.findall(r"^### ([A-Z]+-\d\d) (.+)$", path.read_text(encoding="utf-8"), re.M))
     return names
 

@@ -1,6 +1,6 @@
 ---
-name: reliability-reviewer
-description: Read-only reviewer that traces one entry point or service for reliability bugs (timeouts, retries, duplicates, races, lost work, overload). The reliability-review skill starts it for large scopes, one per slice.
+name: reviewer
+description: Read-only reviewer that traces one entry point or service for reliability bugs (timeouts, retries, duplicates, races, lost work, overload). The reliability:review skill starts it for large scopes, one per slice.
 tools: Read, Grep, Glob, Bash
 color: orange
 ---

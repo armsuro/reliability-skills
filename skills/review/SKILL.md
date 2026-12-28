@@ -1,5 +1,5 @@
 ---
-name: reliability-review
+name: review
 description: Reviews backend code for reliability bugs, meaning code that works in a demo but loses data, duplicates work, hangs or falls over in production. Use when asked to check reliability, resilience, fault tolerance or production readiness, or to review backend changes that touch network calls, databases, queues, jobs, webhooks, payments, shutdown, database migrations, or cloud and Kubernetes config. Also use to find single points of failure. Not for style, security or frontend review.
 argument-hint: "[path | all | map | base branch] [--json]"
 ---
@@ -109,7 +109,7 @@ an ID that you did not read in a rule file.
 choice of what to review closely, and the checks between services.
 
 **Large scope** (more than about 15 files): if you can start subagents, give each
-`reliability-reviewer` one entry point or service, with the context from
+`reliability:reviewer` one entry point or service, with the context from
 step 2 and the full absolute path of each rule, language and cloud file to use, one per line. Do not
 pass a folder: a subagent that lists it causes a permission prompt. Otherwise work through them one at a time.
 
@@ -125,7 +125,7 @@ Before you report a finding, look for the reason it is wrong:
 Drop what does not survive. If it depends on something you cannot see, such as a proxy
 timeout or a queue setting, keep it, mark it **unconfirmed** and name the fact that would
 settle it. When subagents are available, give critical and high findings to
-`reliability-verifier`: send the claim and the location, not your reasoning.
+`reliability:verifier`: send the claim and the location, not your reasoning.
 
 ## 6. Report
 
@@ -176,5 +176,5 @@ With `--json`, output only this, with no text around it:
 
 `also` lists the other rules that a merged finding covers. `existing` is true for a problem that was there before the change under review.
 
-After a normal report, offer to fix the findings with the `reliability-fix` skill, or to make an HTML
-report to share with `reliability-report`.
+After a normal report, offer to fix the findings with the `reliability:fix` skill, or to make an HTML
+report to share with `reliability:report`.

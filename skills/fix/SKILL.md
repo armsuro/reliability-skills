@@ -1,5 +1,5 @@
 ---
-name: reliability-fix
+name: fix
 description: Fixes reliability bugs in backend code and proves each fix with a test that simulates the failure (timeout, crash, duplicate, race). Use after a reliability review, or when asked to add timeouts, retries, idempotency, an outbox, graceful shutdown or similar, or to fix duplicated, lost or stuck work.
 argument-hint: "[finding numbers | description of the problem]"
 ---
@@ -26,13 +26,13 @@ The project may be in production. Work only in the working copy and on throwaway
 ## 1. Choose what to fix
 
 Use the findings from the review in this conversation, or the problem the user described. If
-there are neither, run the `reliability-review` skill first. With no selection, fix the
+there are neither, run the `reliability:review` skill first. With no selection, fix the
 critical and high findings, worst first. Read the current code before each fix, because a
 finding may be out of date or wrong. If it is wrong, say so and skip it.
 
 The matching rule has the fix and the proof. Rules live in
-`../reliability-review/references/rules/`, relative to the directory that holds this file. The
-files in `../reliability-review/references/languages/` name the test tools for each language.
+`../review/references/rules/`, relative to the directory that holds this file. The
+files in `../review/references/languages/` name the test tools for each language.
 
 ## 2. Settle the decisions that are not yours
 

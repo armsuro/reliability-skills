@@ -1,6 +1,6 @@
 ---
-name: reliable-code
-description: Guides writing backend code that survives production failures. Use while writing or changing server code that calls a network service, writes to a database, uses a queue, cache, lock or background job, handles webhooks or payments, adds a migration, or defines cloud infrastructure. Not for frontend code, or for reviewing code that is already written.
+name: write
+description: Use this skill first, before you write or edit any backend code that saves data, calls another service or API, or handles orders, payments, webhooks, queues, jobs, caches, locks, migrations or cloud infrastructure. It applies to small features and endpoints too, even when the request does not mention reliability. Not for frontend code, or for reviewing code that is already written.
 ---
 
 # Reliable code
@@ -41,18 +41,18 @@ The usual changes are the order of the steps, a unique constraint, or an outbox.
   during a deploy.
 - **Write migrations for a table that is large and busy.** Even adding a column needs a lock
   timeout. Build indexes online, backfill in batches in a separate job, and read
-  `../reliability-review/references/rules/migrations.md` first.
+  `../review/references/rules/migrations.md` first.
 - **Check outside data when it enters**: requests, responses, messages, stored JSON, environment
   variables. Types alone check nothing at run time.
 - **Await or handle every async call**, and do not hide type errors or create import cycles.
 - **Avoid single points of failure**: state in one process, one worker that owns a job, one zone.
-  For cloud resources, read the platform's file in `../reliability-review/references/cloud/`.
+  For cloud resources, read the platform's file in `../review/references/cloud/`.
 
 Read the file for the language you are writing in
-`../reliability-review/references/languages/`, relative to the directory that holds this file:
+`../review/references/languages/`, relative to the directory that holds this file:
 `javascript`, `python`, `go`, `java` (and Kotlin), `csharp`, `php`, `ruby` or `rust`. It lists the
 defaults and traps of the common libraries. For detail on a rule, read the matching file in
-`../reliability-review/references/rules/`.
+`../review/references/rules/`.
 
 ## Before you finish
 

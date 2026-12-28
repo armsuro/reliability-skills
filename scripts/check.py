@@ -11,7 +11,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REVIEW = ROOT / "skills" / "reliability-review"
+REVIEW = ROOT / "skills" / "review"
 FIELDS = ["Severity", "Find", "Breaks", "Skip when", "Fix", "Prove"]
 SEVERITIES = {"critical", "high", "medium"}
 errors = []
@@ -31,7 +31,7 @@ def check_rules():
     index = (REVIEW / "SKILL.md").read_text()
     for path in sorted((REVIEW / "references" / "rules").glob("*.md")):
         if f"references/rules/{path.name}" not in index:
-            errors.append(f"{path.name}: not in the table in reliability-review/SKILL.md")
+            errors.append(f"{path.name}: not in the table in review/SKILL.md")
         for block in re.split(r"^### ", path.read_text(), flags=re.M)[1:]:
             heading = block.splitlines()[0]
             match = re.match(r"([A-Z]+-\d\d) \S", heading)
@@ -53,7 +53,7 @@ def check_references(ids):
     prefixes = {i.split("-")[0] for i in ids}
     files = [p for d in ("skills", "agents", "evals/cases") for p in (ROOT / d).rglob("*")
              if p.suffix in {".md", ".json"}]
-    for path in files + [ROOT / "README.md"]:
+    for path in files + [ROOT / "README.md", ROOT / "directory" / "README.md"]:
         text = path.read_text()
         name = path.relative_to(ROOT)
         for prefix, number in re.findall(r"\b([A-Z]+)-(\d\d)\b", text):
@@ -67,7 +67,7 @@ def check_references(ids):
     for folder in ("languages", "cloud"):
         for path in (REVIEW / "references" / folder).glob("*.md"):
             if f"references/{folder}/{path.name}" not in index:
-                errors.append(f"{path.name}: not listed in reliability-review/SKILL.md")
+                errors.append(f"{path.name}: not listed in review/SKILL.md")
 
 
 def check_skills():
@@ -85,12 +85,14 @@ def build_codex_agents(ci):
         if "'''" in body:
             errors.append(f"{path.name}: must not contain '''")
             continue
+        # Codex has no plugin prefix, so the names carry it.
+        body, description = (re.sub(r"\breliability:(?=[a-z])", "reliability-", text) for text in (body, meta["description"]))
         toml = (f"# Generated from agents/{path.name} by scripts/check.py. Do not edit.\n"
-                f"name = {json.dumps(meta['name'])}\n"
-                f"description = {json.dumps(meta['description'])}\n"
+                f"name = {json.dumps('reliability-' + meta['name'])}\n"
+                f"description = {json.dumps(description)}\n"
                 f"developer_instructions = '''\n{body.strip()}\n'''\n")
         tomllib.loads(toml)
-        target = ROOT / "codex" / "agents" / f"{path.stem}.toml"
+        target = ROOT / "codex" / "agents" / f"reliability-{path.stem}.toml"
         if ci:
             if not target.exists() or target.read_text() != toml:
                 errors.append(f"{target.name}: out of date, run scripts/check.py")

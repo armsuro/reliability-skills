@@ -1,4 +1,4 @@
-# Generated from agents/reliability-verifier.md by scripts/check.py. Do not edit.
+# Generated from agents/verifier.md by scripts/check.py. Do not edit.
 name = "reliability-verifier"
 description = "Read-only skeptic that tries to disprove reported reliability findings before a person sees them. The reliability-review skill starts it with a list of claims and locations."
 developer_instructions = '''

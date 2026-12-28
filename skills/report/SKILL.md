@@ -1,5 +1,5 @@
 ---
-name: reliability-report
+name: report
 description: Creates a detailed, self-contained HTML report of a reliability review, with severity, code excerpts, failure chains, fixes, a fix plan and single points of failure. Use when asked for a reliability report, an HTML report, or something to share with a team, a manager or an architecture review. Runs the review first if there is none yet.
 argument-hint: "[path | all | map | base branch | report.json]"
 ---
@@ -13,7 +13,7 @@ A script draws the page. You supply accurate content.
 
 - **A `.json` file was given:** use it, for example the output of `ci/review.py`. Go to step 3.
 - **This conversation already has a review of the same scope:** use those findings. Do not review again.
-- **Otherwise:** load the `reliability-review` skill before you look at any file, and follow it for the
+- **Otherwise:** load the `reliability:review` skill before you look at any file, and follow it for the
   given scope, up to and including its step 5. Its rules for working quietly and safely apply here too. Then continue here instead of printing its report.
 
 Do not add, drop or soften findings to make the report look better.

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "skills" / "reliability-report" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "report" / "scripts"))
 
 import render  # noqa: E402
 
@@ -26,7 +26,7 @@ LEVELS = ["critical", "high", "medium"]
 def run_review(scope, cwd=".", model=None, budget=5.0, timeout=1800, settings="user"):
     """Runs the review skill and returns its JSON report, with the cost and any refused actions."""
     command = [
-        "claude", "-p", f"/reliability:reliability-review {scope} --json",
+        "claude", "-p", f"/reliability:review {scope} --json",
         "--plugin-dir", str(ROOT),
         # The code under review must not bring its own hooks, permissions or MCP servers.
         "--setting-sources", settings, "--strict-mcp-config",

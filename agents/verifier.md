@@ -1,6 +1,6 @@
 ---
-name: reliability-verifier
-description: Read-only skeptic that tries to disprove reported reliability findings before a person sees them. The reliability-review skill starts it with a list of claims and locations.
+name: verifier
+description: Read-only skeptic that tries to disprove reported reliability findings before a person sees them. The reliability:review skill starts it with a list of claims and locations.
 tools: Read, Grep, Glob, Bash
 color: red
 ---
