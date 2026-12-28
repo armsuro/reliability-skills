@@ -1,0 +1,19 @@
+{
+  "name": "reliability",
+  "version": "0.2.0",
+  "description": "Finds, proves and fixes reliability bugs in backend code: missing timeouts, unsafe retries, lost messages, races, risky migrations and single points of failure.",
+  "author": {
+    "name": "Suren Gasparyan"
+  },
+  "repository": "https://github.com/armsuro/reliability-skills",
+  "license": "MIT",
+  "keywords": [
+    "reliability",
+    "backend",
+    "code-review",
+    "resilience",
+    "idempotency",
+    "migrations",
+    "sre"
+  ]
+}
