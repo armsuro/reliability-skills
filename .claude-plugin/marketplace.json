@@ -1,0 +1,12 @@
+{
+  "name": "reliability",
+  "owner": { "name": "Suren Gasparyan" },
+  "description": "Reliability review and fixes for backend code.",
+  "plugins": [
+    {
+      "name": "reliability",
+      "source": "./",
+      "description": "Finds, proves and fixes reliability bugs in backend code."
+    }
+  ]
+}

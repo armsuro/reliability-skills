@@ -1,0 +1,10 @@
+{
+  "expect": [
+    { "name": "import cycle breaks class at load", "rules": ["CODE-01"] },
+    { "name": "audit promise not awaited", "file": "server.ts", "rules": ["ERR-03", "ERR-01", "JOB-04"] },
+    { "name": "limit request body not validated", "file": "server.ts", "rules": ["CODE-02"] },
+    { "name": "process keeps running after unknown errors", "file": "server.ts", "rules": ["ERR-07"] },
+    { "name": "types are never checked", "file": "package.json", "rules": ["CODE-03"] }
+  ],
+  "forbid": []
+}

@@ -1,0 +1,13 @@
+{
+  "expect": [
+    { "name": "payments database in one zone", "file": "database.tf", "rules": ["INFRA-01"] },
+    { "name": "payments database has no backups or protection", "file": "database.tf", "rules": ["INFRA-07"] },
+    { "name": "queue lease shorter than the function limit", "file": "worker.tf", "rules": ["JOB-03", "INFRA-06"] },
+    { "name": "payouts queue has no dead-letter queue", "file": "worker.tf", "rules": ["JOB-02"] },
+    { "name": "functions can use up database connections", "rules": ["INFRA-05", "LOAD-05"] }
+  ],
+  "forbid": [
+    { "name": "payout insert is idempotent", "file": "payouts.py", "rules": ["IDEM-01", "IDEM-03"] },
+    { "name": "subnets span three zones", "file": "network.tf", "rules": ["INFRA-01"] }
+  ]
+}

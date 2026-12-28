@@ -1,0 +1,9 @@
+{
+  "expect": [
+    { "name": "payment call has no timeout", "file": "SubscriptionService.java", "rules": ["CALL-01"] },
+    { "name": "event sent inside the transaction", "file": "SubscriptionService.java", "rules": ["DATA-04"] },
+    { "name": "every replica charges the renewal", "file": "SubscriptionService.java", "rules": ["JOB-05", "IDEM-01", "IDEM-02"] },
+    { "name": "one failed renewal stops the rest", "file": "SubscriptionService.java", "rules": ["JOB-07"] }
+  ],
+  "forbid": []
+}

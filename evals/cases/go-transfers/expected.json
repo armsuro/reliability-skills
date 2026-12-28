@@ -1,0 +1,12 @@
+{
+  "expect": [
+    { "name": "debit and credit not in one transaction", "file": "service.go", "rules": ["DATA-01", "ERR-05", "IDEM-04"] },
+    { "name": "one goroutine per account", "file": "service.go", "rules": ["LOAD-02"] },
+    { "name": "accepted statements exist only in memory", "file": "service.go", "rules": ["JOB-04"] },
+    { "name": "main exits before Shutdown finishes", "file": "main.go", "rules": ["LIFE-01"] }
+  ],
+  "forbid": [
+    { "name": "client has a timeout", "file": "service.go", "rules": ["CALL-01"] },
+    { "name": "balance update is atomic", "file": "service.go", "rules": ["DATA-02"] }
+  ]
+}

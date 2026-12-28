@@ -1,0 +1,45 @@
+# Copy to .github/workflows/reliability.yml in the repository you want to review.
+# Add an ANTHROPIC_API_KEY secret. Pull requests from forks do not get secrets, so skip those.
+name: Reliability review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reliability-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: armsuro/reliability-skills
+          ref: main # use a tag or a commit, so that updates are your decision
+          path: reliability-skills
+          persist-credentials: false
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Review
+        working-directory: code
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        # Start with "never" to see results without blocking anyone. Change to "critical" later.
+        run: ../reliability-skills/ci/review.py --base "$BASE" --fail-on never --html reliability-report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-report
+          path: code/reliability-report.html
+          if-no-files-found: ignore

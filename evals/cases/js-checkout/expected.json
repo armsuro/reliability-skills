@@ -1,0 +1,12 @@
+{
+  "expect": [
+    { "name": "payment call has no timeout", "file": "src/payments.js", "rules": ["CALL-01"] },
+    { "name": "charge retried without idempotency key", "file": "src/payments.js", "rules": ["IDEM-02"] },
+    { "name": "stock read then written", "file": "src/server.js", "rules": ["DATA-02"] },
+    { "name": "charge taken but order or stock left inconsistent", "file": "src/server.js", "rules": ["ERR-05", "DATA-04", "DATA-01", "IDEM-05"] },
+    { "name": "webhook applied twice", "file": "src/server.js", "rules": ["IDEM-03", "IDEM-01"] }
+  ],
+  "forbid": [
+    { "name": "async errors are wrapped", "file": "src/server.js", "rules": ["ERR-03"] }
+  ]
+}

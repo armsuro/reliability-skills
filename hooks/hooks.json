@@ -1,0 +1,13 @@
+{
+  "description": "Lets the skills read their own reference files without a permission prompt.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/allow-own-docs.sh\"", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

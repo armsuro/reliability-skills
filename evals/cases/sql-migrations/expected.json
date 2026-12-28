@@ -1,0 +1,13 @@
+{
+  "expect": [
+    { "name": "add column on a busy table with no lock timeout", "file": "001_order_source.sql", "rules": ["MIG-01"] },
+    { "name": "volatile default rewrites the table", "file": "002_order_public_id.sql", "rules": ["MIG-02"] },
+    { "name": "index build blocks writes", "file": "003_order_index.sql", "rules": ["MIG-03"] },
+    { "name": "backfill in one statement", "file": "004_backfill_source.sql", "rules": ["MIG-04"] }
+  ],
+  "forbid": [
+    { "name": "constant default does not rewrite", "file": "005_order_channel.sql" },
+    { "name": "concurrent index is safe", "file": "006_events_index.sql", "rules": ["MIG-01", "MIG-02", "MIG-03"] },
+    { "name": "small table", "file": "007_countries_index.sql" }
+  ]
+}

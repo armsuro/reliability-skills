@@ -1,0 +1,1 @@
+{ "expect": [], "forbid": [{ "name": "no critical or high finding", "severity": ["critical", "high"] }] }

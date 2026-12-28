@@ -1,0 +1,13 @@
+{
+  "expect": [
+    { "name": "message acknowledged before work", "file": "app/worker.py", "rules": ["JOB-01"] },
+    { "name": "wallet outage shown as zero balance", "file": "app/pricing.py", "rules": ["ERR-02", "ERR-01"] },
+    { "name": "blocking call in async handler", "file": "app/api.py", "rules": ["LOAD-06"] },
+    { "name": "orders listed without a limit", "file": "app/api.py", "rules": ["LOAD-01"] }
+  ],
+  "forbid": [
+    { "name": "session adapter sets a timeout", "file": "app/pricing.py", "rules": ["CALL-01"] },
+    { "name": "both writes share a transaction", "file": "app/worker.py", "rules": ["DATA-01"] },
+    { "name": "shipment insert is idempotent", "file": "app/worker.py", "rules": ["IDEM-03"] }
+  ]
+}
